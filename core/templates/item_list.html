@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Item List</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <h1>Items</h1>
+    <a href="/create/">Add Item</a>
+    <ul>
+        {% for item in items %}
+            <li>
+                <strong>{{ item.name }}</strong> - {{ item.description }}
+                <a href="/update/{{ item.id }}/">Edit</a>
+                <a href="/delete/{{ item.id }}/">Delete</a>
+            </li>
+        {% empty %}
+            <li>No items found.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
